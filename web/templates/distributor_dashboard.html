@@ -1,0 +1,56 @@
+<!-- Distributor Dashboard Template with JWT Authentication -->
+<html>
+<head>
+	<title>Distributor Dashboard</title>
+	<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+</head>
+<body>
+	<div class="container mt-5">
+		<div class="d-flex justify-content-between align-items-center mb-4">
+			<h1>Distributor Dashboard</h1>
+			<button id="logout-btn" class="btn btn-danger">Logout</button>
+		</div>
+		   <!-- Removed add seed batch feature from distributor dashboard -->
+		<form id="transfer-form">
+			<h3>Transfer Ownership to Farmer</h3>
+			<label>Bag ID: <input type="text" id="bag_id_transfer"></label><br>
+			<label>From (Distributor ID): <input type="text" id="from_id"></label><br>
+			<label>To (Farmer ID): <input type="text" id="to_id"></label><br>
+			<button type="button" onclick="transferOwnership()" class="btn btn-primary mt-2">Transfer Ownership</button>
+			<div id="transfer_result" class="mt-2"></div>
+		</form>
+	</div>
+	<script>
+		// Redirect to login if JWT is missing or role is not distributor
+		function requireAuth() {
+			const token = localStorage.getItem('jwt_token');
+			const role = localStorage.getItem('role');
+			if (!token || role !== 'distributor') {
+				window.location.href = '/login';
+			}
+		}
+		requireAuth();
+
+		document.getElementById('logout-btn').onclick = function() {
+			localStorage.removeItem('jwt_token');
+			window.location.href = '/login';
+		};
+
+		   // Removed registerBatch function
+		async function transferOwnership() {
+			requireAuth();
+			const bagId = document.getElementById('bag_id_transfer').value;
+			const fromId = document.getElementById('from_id').value;
+			const toId = document.getElementById('to_id').value;
+			const token = localStorage.getItem('jwt_token');
+			const res = await fetch('/api/transfer_ownership', {
+				method: 'POST',
+				headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + token },
+				body: JSON.stringify({ bag_id: bagId, from_id: fromId, to_id: toId })
+			});
+			const data = await res.json();
+			document.getElementById('transfer_result').innerText = data.success ? 'Ownership transferred!' : data.error;
+		}
+	</script>
+</body>
+</html>

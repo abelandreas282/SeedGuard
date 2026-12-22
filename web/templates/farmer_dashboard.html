@@ -1,0 +1,106 @@
+<!-- Farmer Dashboard Template -->
+<html>
+<head>
+	<title>Farmer Dashboard</title>
+	   <script>
+	   // Global fetch wrapper to auto-logout on 401/403
+    async function secureFetch(url, options) {
+        const res = await fetch(url, options);
+        if (res.status === 401 || res.status === 403) {
+            localStorage.removeItem('jwt_token');
+            window.location.href = '/login';
+            return { error: 'Session expired or revoked' };
+        }
+        return res;
+    }
+
+	   async function claimOwnership() {
+		   requireAuth();
+		   const bagId = document.getElementById('bag_id').value;
+		   const distributorId = document.getElementById('distributor_id').value;
+		   const farmerId = document.getElementById('farmer_id').value;
+		   const token = localStorage.getItem('jwt_token');
+		   const res = await secureFetch('/api/transfer_ownership', {
+			   method: 'POST',
+			   headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + token },
+			   body: JSON.stringify({ bag_id: bagId, from_id: distributorId, to_id: farmerId })
+		   });
+		   if (res.error) return;
+		   const data = await res.json();
+		   document.getElementById('claim_result').innerText = data.success ? 'Ownership claimed!' : data.error;
+	   }
+	   </script>
+</head>
+<body>
+	<div class="d-flex justify-content-between align-items-center mb-4">
+		<h1>Farmer Dashboard</h1>
+		<button id="logout-btn" class="btn btn-danger">Logout</button>
+	</div>
+		<label>Bag ID: <input type="text" id="bag_id"></label><br>
+		<label>Distributor ID (Current Owner): <input type="text" id="distributor_id"></label><br>
+		<label>Farmer ID (Your ID): <input type="text" id="farmer_id"></label><br>
+		<!-- OTP functionality removed -->
+	<button onclick="claimOwnership()">Claim Seed Ownership</button>
+	<div id="claim_result" style="margin:10px 0;"></div>
+
+	<script>
+		// Redirect to login if JWT is missing or role is not farmer
+		function requireAuth() {
+			const token = localStorage.getItem('jwt_token');
+			const role = localStorage.getItem('role');
+			if (!token || role !== 'farmer') {
+				window.location.href = '/login';
+			}
+		}
+		requireAuth();
+
+	document.getElementById('logout-btn').onclick = function() {
+		localStorage.removeItem('jwt_token');
+		window.location.href = '/login';
+	};
+
+	async function generateOTP() {
+		requireAuth();
+		const bagId = document.getElementById('bag_id').value;
+		const token = localStorage.getItem('jwt_token');
+		const res = await secureFetch('/api/generate_otp', {
+			method: 'POST',
+			headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + token },
+			body: JSON.stringify({ bag_id: bagId })
+		});
+		if (res.error) return;
+		const data = await res.json();
+		document.getElementById('otp_result').innerText = data.otp ? `OTP: ${data.otp}` : data.error;
+	}
+	async function verifyOTP() {
+		requireAuth();
+		const bagId = document.getElementById('bag_id').value;
+		const otp = document.getElementById('otp_input').value;
+		const token = localStorage.getItem('jwt_token');
+		const res = await secureFetch('/api/verify_otp', {
+			method: 'POST',
+			headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + token },
+			body: JSON.stringify({ bag_id: bagId, otp: otp })
+		});
+		if (res.error) return;
+		const data = await res.json();
+		document.getElementById('verify_result').innerText = data.valid ? 'OTP is valid!' : 'OTP is invalid.';
+	}
+	async function claimOwnership() {
+		requireAuth();
+		   const bagId = document.getElementById('bag_id').value;
+		   const distributorId = document.getElementById('distributor_id').value;
+		   const farmerId = document.getElementById('farmer_id').value;
+		   const token = localStorage.getItem('jwt_token');
+		   const res = await secureFetch('/api/transfer_ownership', {
+			   method: 'POST',
+			   headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + token },
+			   body: JSON.stringify({ bag_id: bagId, from_id: distributorId, to_id: farmerId })
+		   });
+		   if (res.error) return;
+		   const data = await res.json();
+		   document.getElementById('claim_result').innerText = data.success ? 'Ownership claimed!' : data.error;
+	}
+	</script>
+</body>
+</html>

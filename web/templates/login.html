@@ -1,0 +1,52 @@
+<!-- Login Page Template -->
+<html>
+<head>
+    <title>SeedGuard Login</title>
+    <style>
+        body { font-family: Arial, sans-serif; background: #f5f5f5; }
+        #login-box { background: #fff; padding: 30px; margin: 100px auto; width: 300px; border-radius: 8px; box-shadow: 0 0 10px #ccc; }
+        input, select { width: 100%; margin-bottom: 10px; padding: 8px; }
+        button { width: 100%; padding: 10px; background: #007bff; color: #fff; border: none; border-radius: 4px; }
+        #error { color: #c00; margin-bottom: 10px; }
+    </style>
+</head>
+<body>
+    <div id="login-box">
+        <h2>SeedGuard Login</h2>
+        <div id="error"></div>
+        <select id="role">
+            <option value="admin">Admin</option>
+            <option value="distributor">Distributor</option>
+            <option value="farmer">Farmer</option>
+        </select>
+        <input type="text" id="user_id" placeholder="User ID">
+        <input type="password" id="password" placeholder="Password">
+        <button onclick="login()">Login</button>
+    </div>
+    <script>
+    function getDashboard(role) {
+        if (role === 'admin') return '/admin_dashboard';
+        if (role === 'distributor') return '/distributor_dashboard';
+        return '/farmer_dashboard';
+    }
+    async function login() {
+        const user_id = document.getElementById('user_id').value;
+        const password = document.getElementById('password').value;
+        const role = document.getElementById('role').value;
+        const res = await fetch('/api/login', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ user_id, password })
+        });
+        const data = await res.json();
+        if (data.token && data.role === role) {
+            localStorage.setItem('jwt_token', data.token); // Store as 'jwt_token' for dashboard compatibility
+            localStorage.setItem('role', data.role);
+            window.location = getDashboard(role);
+        } else {
+            document.getElementById('error').innerText = data.error || 'Login failed.';
+        }
+    }
+    </script>
+</body>
+</html>

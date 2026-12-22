@@ -1,0 +1,172 @@
+﻿:root {
+  --bg-main: #090d16;
+  --bg-card: #111827;
+  --bg-card-2: #0f172a;
+  --border: #1f2937;
+  --text: #e5e7eb;
+  --muted: #9ca3af;
+  --accent: #38bdf8;
+  --ok: #22c55e;
+  --warn: #f59e0b;
+  --bad: #ef4444;
+}
+
+body, #root, .container, .container-fluid {
+  background: var(--bg-main) !important;
+  color: var(--text) !important;
+  font-family: Inter, system-ui, -apple-system, sans-serif;
+}
+
+h1, h2, h3, h4, h5 {
+  color: #f8fafc !important;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  margin-top: 1.25rem;
+}
+
+.card, .mb-4, .table-responsive {
+  background: var(--bg-card) !important;
+  border: 1px solid var(--border) !important;
+  border-radius: 12px !important;
+  padding: 1rem 1.15rem;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
+}
+
+.table {
+  color: var(--text) !important;
+  border-color: var(--border) !important;
+  margin-bottom: 0;
+  font-size: 0.9rem;
+}
+
+.table thead th {
+  background: var(--bg-card-2) !important;
+  color: var(--accent) !important;
+  border-color: var(--border) !important;
+  text-transform: uppercase;
+  font-size: 0.74rem;
+  letter-spacing: 0.06em;
+  position: sticky;
+  top: 0;
+}
+
+.table td {
+  background: transparent !important;
+  border-color: var(--border) !important;
+  vertical-align: middle;
+}
+
+.table tbody tr:hover td {
+  background: rgba(56, 189, 248, 0.06) !important;
+}
+
+/* Scrollable SIEM feed & Active Sessions so the page stays tight */
+.list-group, ul {
+  max-height: 300px;
+  overflow-y: auto;
+  background: var(--bg-card-2);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 0.75rem 1rem;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.8rem;
+  line-height: 1.45;
+}
+
+.form-control, .form-select, input, select {
+  background: var(--bg-card-2) !important;
+  color: var(--text) !important;
+  border: 1px solid #334155 !important;
+  border-radius: 8px !important;
+}
+
+.btn {
+  border-radius: 8px !important;
+  font-weight: 600 !important;
+}
+
+.btn-primary, .btn-success {
+  background: linear-gradient(135deg, #0284c7, #2563eb) !important;
+  border: none !important;
+}
+
+.btn-secondary {
+  background: #1e293b !important;
+  border: 1px solid #334155 !important;
+  color: #e2e8f0 !important;
+}
+
+/* Force legible light text over dark cards, lists, and tables */
+body, #root, #root *, .card, .card *, .list-group, .list-group *, .table, .table * {
+  color: #e5e7eb !important;
+}
+h1, h2, h3, h4, h5, h6, strong, b, label, .table thead th {
+  color: #f8fafc !important;
+}
+.table thead th {
+  color: #38bdf8 !important;
+}
+.btn, .btn * {
+  color: #ffffff !important;
+}
+input::placeholder, textarea::placeholder {
+  color: #94a3b8 !important;
+}
+
+/* Kill remaining white inner boxes inside alerts & SIEM feed */
+.list-group-item,
+.list-group li,
+ul li,
+[class*="alert"],
+[class*="Alert"],
+[class*="feed"] > div,
+[class*="log"] > div,
+.card .border,
+.card [style*="background"] {
+  background-color: #0f172a !important;
+  background: #0f172a !important;
+  color: #e5e7eb !important;
+  border-color: #1f2937 !important;
+}
+
+/* Keep the outer colored accent borders on Fraud Dashboard cards */
+[class*="border-danger"], [style*="border-color: red"], [style*="dc3545"] {
+  border-color: #ef4444 !important;
+}
+[class*="border-warning"], [style*="ffc107"] {
+  border-color: #f59e0b !important;
+}
+
+/* Fix SMS/USSD Simulation modal white chat boxes & close button */
+div[style*="background"],
+div[style*="backgroundColor"],
+div[style*="background-color"],
+[class*="modal"] > div,
+[class*="sms"] div,
+[class*="ussd"] div,
+[class*="chat"] div {
+  background: #0f172a !important;
+  background-color: #0f172a !important;
+  color: #e5e7eb !important;
+  border-color: #334155 !important;
+}
+
+button, button[aria-label="Close"] {
+  background-color: #1e293b !important;
+  color: #f8fafc !important;
+  border: 1px solid #334155 !important;
+}
+
+/* Fix SMS/USSD chat bubbles (light bubble bg + light text collision) */
+div[class*="bubble"],
+div[class*="message"],
+div[class*="msg"],
+div[class*="sms"] > div > div,
+div[class*="ussd"] > div > div,
+span[style*="background"],
+div[style*="padding"] > span {
+  background: #1e293b !important;
+  background-color: #1e293b !important;
+  color: #f1f5f9 !important;
+  border: 1px solid #334155 !important;
+}
