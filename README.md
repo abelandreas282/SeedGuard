@@ -35,7 +35,7 @@
 
 ## Screenshots
 
-> *Tip: Drag and drop your screenshots right here in the GitHub editor to auto-embed them.*
+<img width="1344" height="756" alt="image" src="https://github.com/user-attachments/assets/8b100953-51e8-4776-874c-78ca43ba29f1" />
 
 <!-- Add screenshots here -->
 - **Admin & Fraud Dashboard:** *(coming soon)*
